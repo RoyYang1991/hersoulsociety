@@ -180,17 +180,17 @@
   if (reduce) { loader.hidden = true; enter(); return; }
   {
     const TIPS = ["緣分，正在靠近", "為你點一盞燈", "願一切，顯化為可能"];
-    const ring = $("#lRing"), pct = $("#lPct"), tip = $("#lTip"), C = 2 * Math.PI * 92, MIN = 2800;
+    const ring = $("#lRing"), pct = $("#lPct"), tip = $("#lTip"), C = 2 * Math.PI * 92, MIN = 1400;
     let loaded = document.readyState === "complete", prog = 0, last = performance.now(), shown = 0, finished = false;
     addEventListener("load", () => (loaded = true));
-    const say = (t) => { tip.classList.add("out"); setTimeout(() => { tip.textContent = t; tip.classList.remove("out"); }, 340); };
+    const say = (t) => { tip.classList.add("out"); setTimeout(() => { tip.textContent = t; tip.classList.remove("out"); }, 170); };
     const finish = () => {
       if (finished) return;
       finished = true;
       ring.style.strokeDashoffset = 0; pct.textContent = 100;
       say("歡迎你，有緣人");
-      setTimeout(() => { loader.classList.add("done"); enter(); }, 900);
-      setTimeout(() => (loader.hidden = true), 2400);
+      setTimeout(() => { loader.classList.add("done"); enter(); }, 450);
+      setTimeout(() => (loader.hidden = true), 1200);
     };
     const step = (now) => {
       if (finished) return;
@@ -204,8 +204,8 @@
       p >= 1 ? finish() : requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-    setTimeout(() => { loaded = true; }, 6000); // 圖片或字型卡住時，最多等 6 秒
-    setTimeout(finish, 9000);
+    setTimeout(() => { loaded = true; }, 3000); // 圖片或字型卡住時，最多等 3 秒
+    setTimeout(finish, 4500);
   }
 
   /* ── 跟著游標的光暈 ── */

@@ -211,29 +211,23 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;al
 /* ═════ 進場畫面 ═════ */
 body.loading{overflow:hidden}
 body.loading .fade,body.loading .hero h1 .ch{animation-play-state:paused!important}
-#loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;overflow:hidden;
-  background:radial-gradient(60% 50% at 18% 18%,#F9D3CB,transparent 70%),radial-gradient(55% 55% at 86% 28%,#DCD0F5,transparent 70%),radial-gradient(60% 60% at 50% 105%,#FCE6BE,transparent 70%),var(--bg);
-  transition:opacity 1.1s ease .15s,transform 1.3s var(--ease),filter 1.1s ease .15s;animation:failsafe 0s linear 10s forwards}
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;overflow:hidden;
+  background:#fff;color:#000;
+  transition:opacity .55s ease .08s,transform .65s var(--ease);animation:failsafe 0s linear 5s forwards}
 @keyframes failsafe{to{visibility:hidden}}
+/* 2026-12-03 改成和首屏雜誌版面一致：白紙、黑色細線、方正字；所有時間減半 */
 #loader[hidden]{display:none}
-#loader.done{opacity:0;transform:scale(1.14);filter:blur(16px);pointer-events:none}
-.l-bloom{position:absolute;left:50%;top:44%;width:40px;height:40px;margin:-20px;border-radius:50%;opacity:0;transform:scale(0);
-  background:radial-gradient(circle,#fff 0,rgba(255,244,220,.95) 40%,rgba(255,244,220,0) 70%)}
-#loader.done .l-bloom{opacity:1;transform:scale(80);transition:transform 1.2s cubic-bezier(.6,0,.9,.4),opacity .25s}
-.l-core{position:relative;width:200px;height:200px;animation:coreIn 1.2s var(--ease) both}
-@keyframes coreIn{from{opacity:0;transform:scale(.8);filter:blur(14px)}}
-.l-core::before{content:"";position:absolute;inset:-70px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,170,.9),rgba(255,226,170,0) 65%);animation:breathe 2.4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.18);opacity:.6}}
-.l-core img{position:absolute;inset:22px;width:156px;height:156px;border-radius:50%;background:#fff;box-shadow:0 16px 50px rgba(169,120,143,.3)}
+#loader.done{opacity:0;transform:translateY(-12px);pointer-events:none}
+.l-core{position:relative;width:180px;height:180px;animation:coreIn .6s var(--ease) both}
+@keyframes coreIn{from{opacity:0;transform:translateY(10px)}}
+.l-core img{position:absolute;inset:24px;width:132px;height:132px;border-radius:50%;background:#fff}
 .l-ring{position:absolute;inset:0;transform:rotate(-90deg)}
 .l-ring circle{fill:none}
-.l-ring .bg{stroke:rgba(58,42,60,.1);stroke-width:1.5}
-.l-ring .fg{stroke:url(#lg);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:578;stroke-dashoffset:578}
-.l-orbit{position:absolute;inset:-16px;border-radius:50%;animation:spin 2.6s linear infinite}
-.l-orbit::before{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px rgba(242,201,138,.95)}
-.l-tip{position:relative;font-family:var(--serif);font-size:1.05rem;letter-spacing:.34em;text-indent:.34em;color:var(--ink);min-height:1.9em;transition:opacity .35s,transform .35s var(--ease),filter .35s}
-.l-tip.out{opacity:0;transform:translateY(10px);filter:blur(6px)}
-.l-pct{position:relative;font-family:var(--serif);font-size:1rem;color:var(--mauve);letter-spacing:.1em;margin-top:-12px}
+.l-ring .bg{stroke:#e0e0e0;stroke-width:1}
+.l-ring .fg{stroke:#000;stroke-width:1.5;stroke-dasharray:578;stroke-dashoffset:578}
+.l-tip{position:relative;margin-top:6px;font-family:var(--serif);font-size:1.05rem;letter-spacing:.3em;text-indent:.3em;color:#000;min-height:1.9em;transition:opacity .18s,transform .18s var(--ease)}
+.l-tip.out{opacity:0;transform:translateY(6px)}
+.l-pct{position:relative;margin-top:-10px;font-family:var(--sans);font-weight:700;font-size:.82rem;letter-spacing:.12em;color:#6b6b6b;font-variant-numeric:tabular-nums}
 
 /* ═════ 理念小語：隨捲動逐字點亮 ═════ */
 .whisper{width:min(900px,calc(100% - 48px));margin:0 auto;padding:110px 0 30px;text-align:center;font-family:var(--serif);font-weight:600;
