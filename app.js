@@ -180,7 +180,7 @@
   if (reduce) { loader.hidden = true; enter(); return; }
   {
     const TIPS = ["緣分，正在靠近"]; // 只留頭尾兩句：開頭這句，結束時 finish() 換成「歡迎你，有緣人」
-    const ring = $("#lRing"), pct = $("#lPct"), tip = $("#lTip"), C = 2 * Math.PI * 92, MIN = 1400;
+    const ring = $("#lRing"), pct = $("#lPct"), tip = $("#lTip"), C = 2 * Math.PI * 92, MIN = 1800;
     let loaded = document.readyState === "complete", prog = 0, last = performance.now(), shown = 0, finished = false;
     addEventListener("load", () => (loaded = true));
     const say = (t) => { tip.classList.add("out"); setTimeout(() => { tip.textContent = t; tip.classList.remove("out"); }, 170); };
@@ -189,8 +189,8 @@
       finished = true;
       ring.style.strokeDashoffset = 0; pct.textContent = 100;
       say("歡迎你，有緣人");
-      setTimeout(() => { loader.classList.add("done"); enter(); }, 450);
-      setTimeout(() => (loader.hidden = true), 1200);
+      setTimeout(() => { loader.classList.add("done"); enter(); }, 1100); // 讓「歡迎你，有緣人」停約 1 秒再淡出
+      setTimeout(() => (loader.hidden = true), 1850);
     };
     const step = (now) => {
       if (finished) return;
@@ -208,8 +208,9 @@
     setTimeout(finish, 4500);
   }
 
-  /* ── 跟著游標的光暈 ── */
-  const glow = $("#glow");
+  /* ── 跟著游標的光暈、漂浮粒子：2026-12-03 改雜誌版面後已從 index.html 拿掉，找不到就跳過 ── */
+  const glow = $("#glow"), cv = $("#motes");
+  if (!glow || !cv) return;
   let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
   addEventListener("pointermove", (e) => {
     tx = e.clientX; ty = e.clientY; glow.style.opacity = 1;
@@ -231,7 +232,7 @@
   });
 
   /* ── 漂浮的微光粒子 ── */
-  const cv = $("#motes"), ctx = cv.getContext("2d");
+  const ctx = cv.getContext("2d");
   let W, H, dpr, motes = [];
   const colors = ["255,214,150", "240,160,150", "190,170,235", "255,255,255"];
   const size = () => {
