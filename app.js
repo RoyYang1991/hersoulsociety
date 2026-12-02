@@ -179,7 +179,7 @@
   const enter = () => document.body.classList.remove("loading");
   if (reduce) { loader.hidden = true; enter(); return; }
   {
-    const TIPS = ["緣分，正在靠近", "為你點一盞燈", "願一切，顯化為可能"];
+    const TIPS = ["緣分，正在靠近"]; // 只留頭尾兩句：開頭這句，結束時 finish() 換成「歡迎你，有緣人」
     const ring = $("#lRing"), pct = $("#lPct"), tip = $("#lTip"), C = 2 * Math.PI * 92, MIN = 1400;
     let loaded = document.readyState === "complete", prog = 0, last = performance.now(), shown = 0, finished = false;
     addEventListener("load", () => (loaded = true));
