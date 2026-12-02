@@ -8,10 +8,10 @@
 <link rel="icon" href="assets/hs_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="feature.css">
-<link rel="stylesheet" href="onepage.css">
+<link rel="stylesheet" href="feature.css?v=20261203c">
+<link rel="stylesheet" href="onepage.css?v=20261203">
 </head>
 <body class="loading">
 
@@ -76,39 +76,42 @@
 
   <!-- 主打活動：點進來的第一屏（換主打活動時改這一整段） -->
   <section id="newyear" data-en="New Year's Day 2027" data-zh="宇宙偏愛你" data-tip="新的一年，從被祝福開始。">
-    <div class="ny-sky" aria-hidden="true"><i></i><i></i><i></i></div>
-    <canvas id="nyStars" aria-hidden="true"></canvas>
-
-    <div class="ny-hero">
-      <div>
-        <span class="ny-badge fade" style="--d:.1s"><i></i>主打活動・即將開始</span>
-        <p class="ny-kicker fade" style="--d:.2s"><span></span>2027 新年第一天<span></span></p>
-        <h1 class="ny-title" aria-label="宇宙偏愛你">
-          <span style="--i:0">宇</span><span style="--i:1">宙</span><span style="--i:2">偏</span><span style="--i:3">愛</span><span style="--i:4">你</span>
-        </h1>
-        <p class="ny-sub fade" style="--d:1s">不丹法王加持 <em>×</em> 缽音療癒音樂會</p>
-        <ul class="ny-facts fade" style="--d:1.2s">
-          <li><small>日期</small><b>2027.01.01（五）</b></li>
-          <li><small>時間</small><b>14:00 – 17:00</b></li>
-          <li><small>地點</small><b>台北 W Hotel</b></li>
-        </ul>
-        <div class="ny-count fade" style="--d:1.4s" id="nyCount">
-          <span class="cl">距離新年第一個下午</span>
-          <div class="ny-cd"><b id="cdD">--</b><small>天</small><b id="cdH">--</b><small>時</small><b id="cdM">--</b><small>分</small><b id="cdS">--</b><small>秒</small></div>
-        </div>
-        <div class="ny-cta fade" style="--d:1.6s">
-          <a class="ny-btn gold" href="https://www.facebook.com/share/1E7W6JuRWN/?mibextid=wwXIfr" target="_blank" rel="noopener"><span>私訊粉專報名</span></a>
-          <a class="ny-btn line" href="#ny-rise"><span>先聽聽這場的故事</span></a>
-        </div>
+    <div class="ny-cover">
+      <div class="ny-issue fade" style="--d:.05s">
+        <span>2027 新年特輯</span>
+        <span class="ny-count" id="nyCount"><span class="cl">距離開場</span><b id="cdD">--</b>天<b id="cdH">--</b>時<b id="cdM">--</b>分<b id="cdS">--</b>秒</span>
       </div>
-      <div class="ny-poster fade" style="--d:.5s">
-        <div class="ny-tilt" id="nyTilt">
-          <img src="assets/events/2027-01-01_universe-loves-you.webp" alt="宇宙偏愛你 活動海報：2027.01.01（五）14:00–17:00，台北 W Hotel">
-          <i class="ny-sheen"></i>
+      <div class="ny-grid">
+        <div class="ny-main">
+          <figure class="ny-photo fade" style="--d:.15s">
+            <img src="assets/events/2027-01-01_universe-loves-you_photo.webp" width="1080" height="695" alt="兩位主持人穿著禮服與大衣，站在 W Taipei 與台北 101 的夜景前">
+            <figcaption>W Taipei，新年的第一個下午。</figcaption>
+          </figure>
+          <p class="ny-eyebrow fade" style="--d:.3s">活動｜2027 新年的第一天</p>
+          <h1 class="ny-title fade" style="--d:.4s">宇宙偏愛你</h1>
+          <p class="ny-sub fade" style="--d:.5s">加持音樂會。用音樂與祝福，為自己迎接更美好的新年。</p>
+          <p class="ny-by fade" style="--d:.6s">HerSoulSociety 主辦・2027.01.01（五）</p>
         </div>
+        <aside class="ny-side fade" style="--d:.45s">
+          <h2 class="ny-h">活動資訊</h2>
+          <dl class="ny-rows">
+            <div><dt>日期</dt><dd>2027.01.01（五）</dd></div>
+            <div><dt>時間</dt><dd>14:00 開始<span>13:30 入場</span></dd></div>
+            <div><dt>地點</dt><dd>W Taipei 風尚廳</dd></div>
+          </dl>
+          <div class="ny-cta">
+            <a class="ny-btn k" href="https://www.facebook.com/share/1E7W6JuRWN/?mibextid=wwXIfr" target="_blank" rel="noopener">私訊粉專報名</a>
+            <a class="ny-btn o" href="#ny-rise">先聽聽這場的故事</a>
+          </div>
+          <h2 class="ny-h ny-h2">這個下午</h2>
+          <ol class="ny-rows ny-three">
+            <li><em>01</em><b>音樂演出<span>感受音樂的喜悅</span></b></li>
+            <li><em>02</em><b>缽音療癒<span>釋放壓力・回歸平靜</span></b></li>
+            <li><em>03</em><b>新年加持<span>獻上新年的祝福</span></b></li>
+          </ol>
+        </aside>
       </div>
     </div>
-    <a class="ny-scroll fade" style="--d:2.2s" href="#ny-rise">往下看這場的故事 ↓</a>
 
     <!-- 形象影片：接在第一屏之後 -->
     <section class="film" id="film" data-en="Brand Film" data-zh="形象影片" data-tip="先相信，然後看見。">
@@ -202,16 +205,16 @@
       <div class="ny-ticket reveal">
         <div class="ny-tl">
           <h2>宇宙偏愛你</h2>
-          <p class="ny-tsub">不丹法王加持 × 缽音療癒音樂會</p>
+          <p class="ny-tsub">加持音樂會</p>
           <dl>
             <dt>日期</dt><dd>2027.01.01（五）新年第一天</dd>
-            <dt>時間</dt><dd>14:00 – 17:00</dd>
-            <dt>地點</dt><dd>台北 W Hotel</dd>
+            <dt>時間</dt><dd>13:30 入場・14:00 開始</dd>
+            <dt>地點</dt><dd>W Taipei 風尚廳</dd>
             <dt>報名</dt><dd>私訊 HerSoulSociety 粉絲專頁，我們會回覆名額與詳細資訊</dd>
           </dl>
-          <a class="ny-btn gold" href="https://www.facebook.com/share/1E7W6JuRWN/?mibextid=wwXIfr" target="_blank" rel="noopener"><span>私訊粉專報名 →</span></a>
+          <a class="ny-btn k" href="https://www.facebook.com/share/1E7W6JuRWN/?mibextid=wwXIfr" target="_blank" rel="noopener">私訊粉專報名 →</a>
         </div>
-        <div class="ny-tr"><img src="assets/events/2027-01-01_universe-loves-you.webp" alt="" loading="lazy"></div>
+        <div class="ny-tr"><img src="assets/events/2027-01-01_universe-loves-you_v2.webp" width="1080" height="1920" alt="宇宙偏愛你 加持音樂會海報：2027.01.01，13:30 入場、14:00 開始，W Taipei 風尚廳" loading="lazy"></div>
       </div>
     </div>
 
@@ -312,9 +315,9 @@
   <span>© <span id="year"></span> HerSoulSociety 心靈療癒所</span>
 </footer>
 
-<script src="events.js"></script>
+<script src="events.js?v=20261203"></script>
 <script src="app.js"></script>
-<script src="feature.js"></script>
+<script src="feature.js?v=20261203"></script>
 <script src="onepage.js"></script>
 </body>
 </html>

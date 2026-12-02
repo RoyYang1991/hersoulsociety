@@ -1,5 +1,5 @@
 /* ───── 一頁式連續感：全站共用一張固定底圖（暖金清晨）。
-   主打活動段落是蓋在底圖上的夜色，越往下越透，最後整個化開成清晨；
+   主打活動段落是蓋在底圖上的白紙，最後一段淡開成清晨；
    之後各段落都浮在同一張底圖上，色調由破曉的玫瑰粉慢慢轉成暖金。
    這個檔案只做覆蓋，拿掉它（和 onepage.js、#scene）就回到原本的樣子。 ───── */
 :root{--muted:#6A586E}
@@ -17,15 +17,9 @@ body{background:#F6E3C4}
 /* 原本的流動色塊改成淡淡的光霧，不蓋住底圖 */
 .aurora{opacity:.32}
 
-/* 主打活動：夜色越往下越透，最後化開，露出後面的清晨 */
-#newyear{background:linear-gradient(180deg,
-  #2B0E18 0,#2B0E18 100svh,
-  rgba(60,18,30,.95) 34%,
-  rgba(92,26,42,.88) 68%,
-  rgba(122,42,56,.8) calc(100% - 420px),
-  rgba(140,58,68,.5) calc(100% - 190px),
-  rgba(170,96,96,0) 100%)}
-.ny-final{padding-bottom:440px}
+/* 主打活動（2026-12-03 起是白紙雜誌版面）：白紙到最後一段才淡開，露出後面的清晨 */
+#newyear{background:linear-gradient(180deg,#fff 0,#fff calc(100% - 380px),rgba(255,255,255,.75) calc(100% - 200px),rgba(255,255,255,0) 100%)}
+.ny-final{padding-bottom:400px}
 
 /* 段落之間不留硬邊 */
 .marquee{background:rgba(255,253,251,.3);border-block-color:rgba(255,255,255,.55)}

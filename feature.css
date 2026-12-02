@@ -1,134 +1,138 @@
 /* ───── 首頁第一屏：主打活動（2027 新年音樂會）
-   配色取自海報：夜紫、絲絨酒紅、金。所有樣式都限定在 #newyear 底下，不影響其他區塊。 ───── */
+   2026-12-03 改成「雜誌封面」版面：白紙黑字、方角、細線分隔，照片負責所有色彩。
+   視覺語言參考 WIRED（wired-DESIGN.md，2026-12-03 抓取，從公開網站推估，非官方規範）；只借版面與字級，不用品牌字體與名稱。
+   所有樣式都限定在 #newyear 底下，不影響其他區塊。 ───── */
 #newyear{
-  --night:#2B0E18; --gold:#E9C27A; --gold2:#F7E2B0; --cream:#F6EEF3; --soft:#C9B8D2; --magenta:#C2457E;
-  position:relative;overflow:clip;color:var(--cream);
-  background:linear-gradient(180deg,#2B0E18 0%,#3C121E 30%,#5C1A2A 70%,#7A2A38 92%,#FBF6F1 100%);
+  --ink:#000; --gray:#6b6b6b; --line:#e0e0e0;
+  position:relative;overflow:clip;color:var(--ink);background:#fff;
 }
-#newyear .ny-sky{position:absolute;inset:0;pointer-events:none;filter:blur(80px)}
-#newyear .ny-sky i{position:absolute;border-radius:50%;opacity:.5}
-#newyear .ny-sky i:nth-child(1){width:50vw;height:50vw;left:-12vw;top:-8vw;background:#8A2440;animation:nyd1 26s ease-in-out infinite alternate}
-#newyear .ny-sky i:nth-child(2){width:44vw;height:44vw;right:-12vw;top:22%;background:#B8405A;animation:nyd2 30s ease-in-out infinite alternate}
-#newyear .ny-sky i:nth-child(3){width:40vw;height:40vw;left:20vw;top:58%;background:#C98A3A;opacity:.28;animation:nyd1 34s ease-in-out infinite alternate-reverse}
-@keyframes nyd1{to{transform:translate(12vw,10vh) scale(1.15)}}
-@keyframes nyd2{to{transform:translate(-14vw,-8vh) scale(.9)}}
-#nyStars{position:sticky;top:0;display:block;width:100%;height:100vh;margin-bottom:-100vh;pointer-events:none}
-#newyear > *:not(.ny-sky):not(#nyStars){position:relative}
+#newyear .ny-in{width:min(1240px,calc(100% - 48px));margin:0 auto}
+#newyear h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.3;letter-spacing:.02em;margin:0 0 .8em}
 
-#newyear h2{font-weight:600;font-size:clamp(1.8rem,4.2vw,2.7rem);line-height:1.45;margin:.2em 0 .8em}
-#newyear .ny-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:14px 30px;border-radius:999px;font-weight:400;letter-spacing:.06em;overflow:hidden;transition:transform .4s var(--ease)}
-#newyear .ny-btn:hover{transform:translateY(-3px)}
-#newyear .ny-btn span{position:relative;z-index:1}
-#newyear .ny-btn.gold{color:var(--night);background:var(--gold);transition:transform .4s var(--ease),background .3s}
-#newyear .ny-btn.gold:hover{background:var(--gold2)}
-#newyear .ny-btn.line{border:1px solid rgba(233,194,122,.5);color:var(--gold2)}
-#newyear .ny-btn.line:hover{background:rgba(233,194,122,.1)}
+/* 按鈕：方角，黑底或黑框 */
+#newyear .ny-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 22px;border:1px solid var(--ink);border-radius:0;
+  font-family:var(--sans);font-weight:700;font-size:.95rem;letter-spacing:.06em;transition:background .25s,color .25s}
+#newyear .ny-btn.k{background:var(--ink);color:#fff}
+#newyear .ny-btn.k:hover{background:#fff;color:var(--ink)}
+#newyear .ny-btn.o{background:#fff;color:var(--ink)}
+#newyear .ny-btn.o:hover{background:var(--ink);color:#fff}
 
-/* 首屏 */
-.ny-hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;width:min(1120px,calc(100% - 40px));margin:0 auto;padding:110px 0 60px}
-.ny-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;font-size:.85rem;letter-spacing:.1em;color:var(--gold2);background:rgba(233,194,122,.12);border:1px solid rgba(233,194,122,.3)}
-.ny-badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(233,194,122,.7);animation:nyping 2s infinite}
-@keyframes nyping{70%{box-shadow:0 0 0 10px rgba(233,194,122,0)}100%{box-shadow:0 0 0 0 rgba(233,194,122,0)}}
-.ny-kicker{display:flex;align-items:center;gap:16px;margin-top:18px;font-family:var(--serif);letter-spacing:.4em;color:var(--gold2)}
-.ny-kicker span{width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-.ny-kicker span:last-child{transform:scaleX(-1)}
-.ny-title{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,6.6rem);line-height:1.15;letter-spacing:.06em;margin:.15em 0 .1em;white-space:nowrap}
-.ny-title span{display:inline-block;color:var(--gold);opacity:0;transform:translateY(40px) scale(.9);animation:nyrise 1.2s calc(.3s + var(--i)*.13s) var(--ease) forwards}
-@keyframes nyrise{to{opacity:1;transform:none}}
-body.loading .ny-title span{animation-play-state:paused}
-.ny-sub{font-family:var(--serif);font-weight:600;font-size:clamp(1.1rem,2.4vw,1.5rem);letter-spacing:.1em}
-.ny-sub em{font-style:normal;color:var(--gold);margin:0 .3em}
-.ny-facts{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 20px}
-.ny-facts li{padding:10px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(233,194,122,.22)}
-.ny-facts small{display:block;color:var(--gold);letter-spacing:.1em;font-size:.85rem;line-height:1.3}
-.ny-facts b{font-weight:500}
-.ny-count{margin-bottom:28px}
-.ny-count .cl{font-size:.88rem;color:var(--soft);letter-spacing:.15em}
-.ny-cd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.ny-cd b{font-family:var(--serif);font-size:2.6rem;font-variant-numeric:tabular-nums;font-weight:500;color:var(--gold2);min-width:1.4em;text-align:right;line-height:1.2}
-.ny-cd small{margin-right:10px;color:var(--soft)}
-.ny-cta{display:flex;flex-wrap:wrap;gap:14px}
-.ny-poster{perspective:1200px}
-.ny-tilt{position:relative;border-radius:22px;overflow:hidden;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease);animation:nyfloat 7s ease-in-out infinite}
-@keyframes nyfloat{50%{translate:0 -12px}}
-.ny-sheen{display:none}
-.ny-scroll{display:block;width:fit-content;margin:-30px auto 0;padding:10px;color:var(--gold);letter-spacing:.2em;font-size:.95rem;text-align:center;animation:nybob 2.4s ease-in-out infinite}
-@keyframes nybob{50%{transform:translateY(8px)}}
+/* 封面 */
+.ny-cover{width:min(1240px,calc(100% - 48px));margin:0 auto;padding:96px 0 56px}
+.ny-issue{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:10px;border-bottom:2px solid var(--ink);
+  font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.08em}
+.ny-count{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ny-count .cl{color:var(--gray);margin-right:8px}
+.ny-count b{font-weight:700;margin:0 2px 0 6px}
+.ny-grid{display:grid;grid-template-columns:8fr 4fr;gap:48px;padding-top:28px}
+.ny-photo{margin:0}
+.ny-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:50vh;object-fit:cover;object-position:50% 30%}
+.ny-photo figcaption{margin-top:8px;font-family:var(--sans);font-size:.78rem;color:var(--gray)}
+.ny-eyebrow{margin-top:22px;font-family:var(--sans);font-weight:700;font-size:.88rem;letter-spacing:.12em}
+.ny-title{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6.2vw,5.6rem);line-height:1.08;letter-spacing:.02em;margin:8px 0 12px;white-space:nowrap}
+.ny-sub{font-family:var(--serif);font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.75;max-width:30em}
+.ny-by{margin-top:12px;font-family:var(--sans);font-weight:700;font-size:.82rem;letter-spacing:.06em;color:var(--gray)}
 
-.ny-lead{text-align:center;font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:.12em;color:var(--gold2);padding:70px 20px 40px}
+#newyear .ny-side .ny-h{margin:0;padding-bottom:10px;border-bottom:2px solid var(--ink);font-family:var(--sans);font-weight:700;font-size:.88rem;letter-spacing:.12em;line-height:1.4}
+#newyear .ny-side .ny-h2{margin-top:36px}
+.ny-rows{list-style:none;margin:0}
+.ny-rows > div,.ny-rows > li{display:grid;grid-template-columns:64px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+.ny-rows dt,.ny-rows em{font-family:var(--sans);font-style:normal;font-size:.82rem;color:var(--gray);padding-top:5px}
+.ny-rows em{font-weight:700}
+.ny-rows dd,.ny-rows b{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.4}
+.ny-rows dd span,.ny-rows b span{display:block;font-family:var(--sans);font-size:.88rem;color:var(--gray);margin-top:2px}
+.ny-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 
-/* 形象影片：接在第一屏之後，放在夜色裡 */
-#newyear .film{padding-bottom:20px}
-#newyear .film .wrap{padding-top:70px;text-align:center}
-#newyear .film .label{justify-content:center;color:var(--gold)}
-#newyear .film .tip{justify-content:center;color:var(--soft)}
-#newyear .film-frame{box-shadow:none}
+/* 形象影片 */
+#newyear .film{padding:0}
+#newyear .film .wrap{width:min(1240px,calc(100% - 48px));padding:64px 0 24px;border-top:1px solid var(--line)}
+#newyear .film h2{margin-bottom:.2em}
+#newyear .film .tip{color:var(--gray)}
+#newyear .film-frame{width:min(1240px,calc(100% - 48px));border-radius:0;box-shadow:none}
 
-/* 四段章節 */
-.ny-ch{display:grid;grid-template-columns:150px 1fr;gap:44px;width:min(980px,calc(100% - 40px));margin:0 auto;padding:80px 0;border-top:1px solid rgba(233,194,122,.14)}
-.ny-mark{position:sticky;top:110px;align-self:start;text-align:center}
-.ny-mark b{display:grid;place-items:center;width:110px;height:110px;margin:0 auto;border-radius:50%;font-family:var(--serif);font-weight:900;font-size:3rem;color:var(--night);
-  background:var(--gold)}
-.ny-body p{font-size:1.06rem;color:#E6DAE6;margin-bottom:1.1em;max-width:40em}
-.ny-body blockquote{margin:30px 0 0;padding:22px 28px;border-left:2px solid var(--gold);font-family:var(--serif);font-size:1.25rem;line-height:1.8;color:var(--gold2);background:rgba(233,194,122,.07)}
-.ny-pillars{display:grid;gap:16px;margin-top:28px}
-.ny-pl{position:relative;padding:22px 26px 20px 92px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(233,194,122,.18);transition:background .4s,transform .4s var(--ease)}
-.ny-pl:hover{background:rgba(233,194,122,.08);transform:translateX(6px)}
-.ny-pl em{position:absolute;left:24px;top:14px;font-family:var(--serif);font-size:2.4rem;font-style:normal;color:var(--gold);line-height:1.2}
-.ny-pl h3{font-family:var(--serif);font-weight:600;font-size:1.2rem;letter-spacing:.06em}
-.ny-pl p{margin:4px 0 0;font-size:.98rem}
-.ny-bowl{position:relative;width:min(300px,76vw);aspect-ratio:1;margin:0 auto 26px;display:grid;place-items:center}
+/* 引言 */
+.ny-lead{width:min(1240px,calc(100% - 48px));margin:72px auto 0;padding:40px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+  text-align:center;font-family:var(--serif);font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.5;letter-spacing:.06em}
+
+/* 四段章節：像雜誌內文 */
+#newyear{counter-reset:nych}
+.ny-ch{counter-increment:nych;display:grid;grid-template-columns:200px minmax(0,680px);gap:56px;justify-content:center;width:min(1240px,calc(100% - 48px));margin:0 auto;padding:72px 0;border-bottom:1px solid var(--line)}
+.ny-mark{position:sticky;top:110px;align-self:start}
+.ny-mark::before{content:"第 " counter(nych, cjk-decimal) " 章";display:block;font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.12em;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.ny-mark b{display:block;margin-top:12px;font-family:var(--serif);font-weight:400;font-size:5rem;line-height:1.1}
+.ny-body h2{margin-top:-.1em}
+.ny-body p{font-family:var(--serif);font-size:1.12rem;line-height:2;margin-bottom:1.1em}
+#ny-rise .ny-body h2 + p::first-letter{float:left;font-size:4.4em;line-height:.9;padding:8px 10px 0 0}
+.ny-body blockquote{margin:36px 0 0;padding:22px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.45rem;line-height:1.7}
+.ny-pillars{margin-top:28px;border-top:2px solid var(--ink)}
+.ny-pl{display:grid;grid-template-columns:64px 1fr;column-gap:0;padding:18px 0;border-bottom:1px solid var(--line)}
+.ny-pl em{grid-row:span 2;font-family:var(--sans);font-weight:700;font-style:normal;font-size:.85rem;color:var(--gray);padding-top:6px}
+.ny-pl h3{font-family:var(--serif);font-weight:600;font-size:1.25rem}
+.ny-pl p{margin:4px 0 0;font-size:1rem;line-height:1.8}
+.ny-bowl{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:0 auto 26px;display:grid;place-items:center}
 .ny-bowl svg{width:42%;position:relative;z-index:2}
-.ny-bowl i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--gold);opacity:0;animation:nywave 5.2s linear infinite}
+.ny-bowl i{position:absolute;inset:0;border-radius:50%;border:1px solid var(--ink);opacity:0;animation:nywave 5.2s linear infinite}
 .ny-bowl i:nth-child(2){animation-delay:1.3s}.ny-bowl i:nth-child(3){animation-delay:2.6s}.ny-bowl i:nth-child(4){animation-delay:3.9s}
-@keyframes nywave{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1);opacity:0}}
+@keyframes nywave{0%{transform:scale(.25);opacity:.5}100%{transform:scale(1);opacity:0}}
 
 /* 你會帶走／適合誰 */
-.ny-block{width:min(1080px,calc(100% - 40px));margin:0 auto;padding:90px 0 30px;text-align:center}
-.ny-gain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}
-.ny-g{position:relative;padding:30px 26px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(233,194,122,.18);overflow:hidden;transition:transform .5s var(--ease),border-color .5s}
-.ny-g:hover{transform:translateY(-6px);border-color:rgba(233,194,122,.5)}
-.ny-g h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:0 0 6px}
-.ny-g p{font-size:.96rem;color:#DCCFDD}
-.ny-for{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;text-align:left}
-.ny-for li{position:relative;padding:18px 22px 18px 54px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(233,194,122,.14)}
-.ny-for li::before{content:"✓";position:absolute;left:20px;top:17px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;line-height:1;color:var(--night);background:var(--gold)}
+.ny-block{width:min(1240px,calc(100% - 48px));margin:0 auto;padding:80px 0 0}
+.ny-block > h2{padding-top:16px;border-top:2px solid var(--ink)}
+.ny-gain{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;counter-reset:nyg}
+.ny-g{counter-increment:nyg;padding:22px 0 26px;border-top:1px solid var(--line)}
+.ny-g::before{content:counter(nyg, decimal-leading-zero);display:block;font-family:var(--sans);font-weight:700;font-size:.82rem;color:var(--gray);margin-bottom:8px}
+.ny-g h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:0 0 6px}
+.ny-g p{font-size:1rem;line-height:1.8;color:#333}
+.ny-for{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px}
+.ny-for li{position:relative;padding:16px 0 16px 32px;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.1rem;line-height:1.7}
+.ny-for li::before{content:"✓";position:absolute;left:0;top:16px;font-family:var(--sans);font-weight:700}
 
-/* 報名票券 */
-.ny-join{width:min(1000px,calc(100% - 40px));margin:0 auto;padding:90px 0 30px}
-.ny-ticket{display:grid;grid-template-columns:1.3fr .7fr;border-radius:30px;overflow:hidden;background:#5A1A2B;border:1px solid rgba(233,194,122,.35)}
-.ny-tl{padding:44px 44px 40px;position:relative}
-.ny-tl::after{content:"";position:absolute;right:0;top:20px;bottom:20px;border-right:2px dashed rgba(233,194,122,.35)}
-.ny-tl h2{margin:.1em 0 0!important;font-weight:900!important;color:var(--gold)}
-.ny-tsub{font-family:var(--serif);letter-spacing:.08em;margin-bottom:22px}
-.ny-tl dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin-bottom:28px}
-.ny-tl dt{color:var(--gold);letter-spacing:.2em;font-weight:400}
-.ny-tr img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+/* 報名資訊 */
+.ny-join{width:min(1240px,calc(100% - 48px));margin:0 auto;padding:88px 0 0}
+.ny-ticket{display:grid;grid-template-columns:1fr 300px;border:2px solid var(--ink);background:#fff}
+.ny-tl{padding:40px 44px;display:flex;flex-direction:column}
+.ny-tl h2{margin:0!important;font-size:clamp(2.2rem,4vw,3.4rem)!important}
+.ny-tsub{font-family:var(--serif);font-size:1.15rem;margin:6px 0 24px}
+.ny-tl dl{display:grid;grid-template-columns:64px 1fr;margin-bottom:28px;border-top:2px solid var(--ink)}
+.ny-tl dt,.ny-tl dd{padding:14px 0;border-bottom:1px solid var(--line)}
+.ny-tl dt{font-family:var(--sans);font-size:.82rem;color:var(--gray);padding-top:17px}
+.ny-tl dd{font-family:var(--serif);font-size:1.12rem;line-height:1.6}
+.ny-tl .ny-btn{align-self:flex-start;margin-top:auto}
+.ny-tr{border-left:1px solid var(--ink)}
+.ny-tr img{display:block;width:100%;height:auto}
 
-/* 收尾：從夜空過渡回品牌首頁 */
-.ny-final{text-align:center;font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.6rem);line-height:2;padding:80px 20px 230px;color:#E6DAE6}
-.ny-final b{display:block;font-weight:900;font-size:1.4em;letter-spacing:.1em;color:var(--gold2)}
+/* 收尾 */
+.ny-final{text-align:center;font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.6rem);line-height:2;padding:96px 20px 230px}
+.ny-final b{display:block;font-weight:400;font-size:1.5em;letter-spacing:.06em;text-wrap:balance}
 
 /* 導覽列上的主打入口 */
 .nav nav a.ny-nav{color:#7A1E4B;font-weight:500}
 .tabbar a.ny-tab{color:#7A1E4B;font-weight:500}
 
+@media (max-width:1000px){
+  .ny-grid{grid-template-columns:1fr;gap:32px}
+  .ny-photo img{max-height:none}
+}
 @media (max-width:820px){
-  .ny-hero{grid-template-columns:1fr;gap:30px;padding-top:96px;text-align:center}
-  .ny-poster{order:-1;width:min(320px,76vw);margin:0 auto}
-  .ny-kicker,.ny-facts,.ny-cta,.ny-cd{justify-content:center}
-  .ny-scroll{margin-top:0}
-  .ny-ch{grid-template-columns:1fr;gap:18px;padding:64px 0}
-  .ny-mark{position:static;display:flex;align-items:center;gap:14px;text-align:left}
-  .ny-mark b{width:70px;height:70px;font-size:2rem;margin:0}
-  .ny-gain,.ny-for,.ny-ticket{grid-template-columns:1fr}
-  .ny-tl{padding:32px 24px}
-  .ny-tl::after,.ny-tr{display:none}
-  .ny-pl{padding-left:76px}
-  .ny-pl em{left:18px;font-size:2.3rem}
+  .ny-cover{width:calc(100% - 32px);padding-top:72px}
+  .ny-issue{font-size:.74rem;letter-spacing:.04em}
+  .ny-grid{gap:24px;padding-top:16px}
+  .ny-photo img{aspect-ratio:16/10}
+  .ny-eyebrow{margin-top:16px}
+  .ny-title{font-size:clamp(2.6rem,13vw,3.4rem)}
+  .ny-rows > div,.ny-rows > li{padding:11px 0}
+  .ny-rows dd,.ny-rows b{font-size:1.15rem}
+  .ny-ch{grid-template-columns:1fr;gap:20px;padding:56px 0;width:calc(100% - 32px)}
+  .ny-mark{position:static;display:flex;align-items:flex-end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .ny-mark::before{border:0;padding:0 0 8px}
+  .ny-mark b{margin:0;font-size:3.2rem;line-height:1}
+  .ny-block,.ny-join,.ny-lead,#newyear .film .wrap,#newyear .film-frame{width:calc(100% - 32px)}
+  .ny-gain,.ny-for{grid-template-columns:1fr}
+  .ny-ticket{grid-template-columns:1fr}
+  .ny-tl{padding:28px 20px}
+  .ny-tr{border-left:0;border-top:1px solid var(--ink);padding:20px;display:flex;justify-content:center}
+  .ny-tr img{width:min(260px,70vw)}
 }
 @media (prefers-reduced-motion:reduce){
   #newyear *,#newyear *::before,#newyear *::after{animation:none!important}
-  .ny-title span{opacity:1;transform:none}
 }

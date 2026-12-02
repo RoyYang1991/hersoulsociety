@@ -19,15 +19,15 @@
  */
 window.HSS_EVENTS = [
   {
-    title: "宇宙偏愛你｜不丹法王加持 × 缽音療癒音樂會",
+    title: "宇宙偏愛你｜加持音樂會",
     type: "新年祈福音樂會",
     start: "2027-01-01",
     end: "2027-01-01",
-    dateText: "2027.01.01（五）14:00–17:00",
-    place: "台北 W Hotel",
+    dateText: "2027.01.01（五）13:30 入場・14:00 開始",
+    place: "W Taipei 風尚廳",
     summary:
       "2027 新年第一天，把第一個下午留給自己。在不丹法王的加持中迎接新的一年，以虔誠心意為自己與所愛的人祈願，再伴著缽音放慢呼吸，聽見心裡的聲音。",
-    image: "assets/events/2027-01-01_universe-loves-you.webp",
+    image: "assets/events/2027-01-01_universe-loves-you_v2.webp",
     tags: ["新年好運・祈福順遂", "功德主加持・緣分善轉", "缽音療癒・回歸平靜"],
     link: "#newyear",
     linkText: "看完整介紹",
