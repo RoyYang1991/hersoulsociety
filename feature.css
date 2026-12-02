@@ -26,7 +26,7 @@
 .ny-count b{font-weight:700;margin:0 2px 0 6px}
 .ny-grid{display:grid;grid-template-columns:8fr 4fr;gap:48px;padding-top:28px}
 .ny-photo{margin:0}
-.ny-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:50vh;object-fit:cover;object-position:50% 30%}
+.ny-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:50vh;object-fit:cover;object-position:50% 0}
 .ny-photo figcaption{margin-top:8px;font-family:var(--sans);font-size:.78rem;color:var(--gray)}
 .ny-eyebrow{margin-top:22px;font-family:var(--sans);font-weight:700;font-size:.88rem;letter-spacing:.12em}
 .ny-title{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6.2vw,5.6rem);line-height:1.08;letter-spacing:.02em;margin:8px 0 12px;white-space:nowrap}
