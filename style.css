@@ -223,8 +223,8 @@ body.loading .fade,body.loading .hero h1 .ch{animation-play-state:paused!importa
 .l-core img{position:absolute;inset:24px;width:132px;height:132px;border-radius:50%;background:#fff}
 .l-ring{position:absolute;inset:0;transform:rotate(-90deg)}
 .l-ring circle{fill:none}
-.l-ring .bg{stroke:#e0e0e0;stroke-width:1}
-.l-ring .fg{stroke:#000;stroke-width:1.5;stroke-dasharray:578;stroke-dashoffset:578}
+.l-ring .bg{stroke:#EEDFDD;stroke-width:1}
+.l-ring .fg{stroke:#A9788F;stroke-width:1.5;stroke-dasharray:578;stroke-dashoffset:578}
 .l-tip{position:relative;margin-top:6px;font-family:var(--serif);font-size:1.05rem;letter-spacing:.3em;text-indent:.3em;color:#000;min-height:1.9em;transition:opacity .18s,transform .18s var(--ease)}
 .l-tip.out{opacity:0;transform:translateY(6px)}
 .l-pct{position:relative;margin-top:-10px;font-family:var(--sans);font-weight:700;font-size:.82rem;letter-spacing:.12em;color:#6b6b6b;font-variant-numeric:tabular-nums}

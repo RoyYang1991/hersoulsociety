@@ -67,7 +67,7 @@ main h2{font-weight:400;letter-spacing:.02em}
 .about{grid-template-columns:4fr 8fr;gap:56px;align-items:start}
 .about-logo{position:sticky;top:110px;padding-top:16px;border-top:2px solid #000}
 .about-logo::before{content:"關於我們";display:block;margin-bottom:32px;font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.12em}
-.ring{width:min(260px,60vw);animation:none;border:1px solid #000}
+.ring{width:min(260px,60vw);animation:none;border:1.5px solid #A9788F}
 .ring::before,.ring::after{display:none}
 .about-text{padding-top:16px;border-top:2px solid #000}
 .about-text h2{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.35;margin-bottom:28px}
