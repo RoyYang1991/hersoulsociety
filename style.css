@@ -220,8 +220,8 @@ body.loading .fade,body.loading .hero h1 .ch{animation-play-state:paused!importa
 #loader.done{opacity:0;transform:translateY(-12px);pointer-events:none}
 .l-core{position:relative;width:180px;height:180px;animation:coreIn .6s var(--ease) both}
 @keyframes coreIn{from{opacity:0;transform:translateY(10px)}}
-.l-core img{position:absolute;inset:24px;width:132px;height:132px;border-radius:50%;background:#fff}
-.l-ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.l-core img{position:absolute;inset:0;width:180px;height:180px;border-radius:50%;background:#fff}
+.l-ring{display:none} /* 只留 logo 本身的內圈（含上下小星星），進度看下方百分比 */
 .l-ring circle{fill:none}
 .l-ring .bg{stroke:#EEDFDD;stroke-width:1}
 .l-ring .fg{stroke:#A9788F;stroke-width:1.5;stroke-dasharray:578;stroke-dashoffset:578}
