@@ -166,5 +166,5 @@ footer{width:var(--mw);border-top:2px solid #000;padding:20px 0 48px;color:var(-
 }
 
 /* logo 外圈（含上下小星星）勻速旋轉；中間的 HS 與字不動。圖由 hs_logo.png 依半徑拆成兩層 */
-.ring .spin-ring{position:absolute;inset:0;background:none;animation:spin 24s linear infinite}
-.l-core .spin-ring{background:none;animation:spin 24s linear infinite}
+.ring .spin-ring{position:absolute;inset:0;background:none;animation:spin 8s linear infinite}
+.l-core .spin-ring{background:none;animation:spin 8s linear infinite}
